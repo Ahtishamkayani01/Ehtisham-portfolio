@@ -168,6 +168,23 @@ export const more: CaseStudy[] = [
 
 export const personal: CaseStudy[] = [
   {
+    title: "Real-Time Chat App",
+    tagline: "A full-stack MERN chat app with one-to-one, group and global rooms over WebSockets",
+    client: "Personal Project",
+    meta: { label: "Type", value: "Open Source" },
+    overview: [
+      "Messages arrive instantly over Socket.IO WebSockets, with no refresh needed.",
+      "Private one-to-one chats, group chats, and a global room for everyone.",
+      "Delete a message for yourself or for everyone, and edit what you've sent.",
+      "Upload photos, files and voice notes at any point in a chat, stored on Cloudinary through Multer.",
+      "Sign in with username or email; passwords hashed with bcrypt and sessions secured with JWT. Next.js and Redux Toolkit on the frontend, Express and MongoDB on the backend.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Cloudinary", "TailwindCSS"],
+    image: "/images/projects/chat-app.jpg",
+    url: "https://chat-app-fe-beta-henna.vercel.app/",
+    github: "https://github.com/Ahtishamkayani01/chat-app",
+  },
+  {
     title: "AI Chat App",
     tagline: "A full-stack AI chat app with streaming replies and saved conversations",
     client: "Personal Project",

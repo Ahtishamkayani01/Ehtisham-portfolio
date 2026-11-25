@@ -344,6 +344,18 @@ function CVDocument() {
               <Text style={styles.sectionTitle}>Personal Projects</Text>
               <View style={styles.personalProjectBlock}>
                 <View style={styles.personalProjectHeader}>
+                  <Text style={styles.personalProjectTitle}>Real-Time Chat App (MERN + Socket.IO)</Text>
+                  <View style={{ flexDirection: "row", gap: 4 }}>
+                    <Link src="https://chat-app-fe-beta-henna.vercel.app/" style={styles.projectLink}>Live Demo</Link>
+                    <Text style={{ fontSize: 7, color: "#999" }}>|</Text>
+                  <Link src="https://github.com/Ahtishamkayani01/chat-app" style={styles.projectLink}>GitHub</Link>
+                  </View>
+                </View>
+                <BulletItem text="Next.js + Redux Toolkit + Express + MongoDB; real-time one-to-one, group and global chat over Socket.IO WebSockets." />
+                <BulletItem text="Delete for me / for everyone, message editing, and photo, file and voice-note uploads to Cloudinary; JWT auth with bcrypt." />
+              </View>
+              <View style={styles.personalProjectBlock}>
+                <View style={styles.personalProjectHeader}>
                   <Text style={styles.personalProjectTitle}>AI Chat App (MERN + Next.js)</Text>
                   <View style={{ flexDirection: "row", gap: 4 }}>
                     <Link src="https://ai-chat-web-app-31ys.vercel.app/login" style={styles.projectLink}>Live Demo</Link>
@@ -353,18 +365,6 @@ function CVDocument() {
                 </View>
                 <BulletItem text="Next.js + Express + MongoDB; streamed AI replies (NDJSON) as Markdown with stop, regenerate, copy and thumbs feedback; one provider layer for Gemini, Groq, OpenRouter, Ollama." />
                 <BulletItem text="JWT httpOnly-cookie auth, saved chats with rename/delete, rate-limit and network errors with Retry, dark/light mode, mobile slide-out sidebar." />
-              </View>
-              <View style={styles.personalProjectBlock}>
-                <View style={styles.personalProjectHeader}>
-                  <Text style={styles.personalProjectTitle}>MERN Authentication & Admin Dashboard</Text>
-                  <View style={{ flexDirection: "row", gap: 4 }}>
-                    <Link src="https://mern-project-beta-six.vercel.app" style={styles.projectLink}>Live Demo</Link>
-                    <Text style={{ fontSize: 7, color: "#999" }}>|</Text>
-                  <Link src="https://github.com/Ahtishamkayani01/MERN-Project" style={styles.projectLink}>GitHub</Link>
-                  </View>
-                </View>
-                <BulletItem text="bcrypt password hashing, stateless JWT auth and role-based access control across React and Express." />
-                <BulletItem text="Admin dashboard for users and contact submissions, with protected routes on frontend and backend." />
               </View>
             </View>
           </View>

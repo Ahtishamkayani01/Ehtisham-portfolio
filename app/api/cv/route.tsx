@@ -234,10 +234,12 @@ function BulletItem({ text }: { text: string }) {
 const skills: [string, string][] = [
   ["Languages", "JavaScript (ES6+), TypeScript, HTML5, CSS3, Sass"],
   ["Frameworks & Libraries", "React.js, Next.js, Redux, Redux Toolkit, React Query, Vue.js, Three.js, React Three Fiber, TailwindCSS, Styled Components, Material-UI, Bootstrap"],
-  ["Backend & APIs", "Node.js, Express.js, Go (Golang), MongoDB, RESTful API design, WebSockets, Axios"],
+  ["Backend & APIs", "Node.js, Express.js, RESTful API design, WebSockets (Socket.IO), GraphQL, Go (Golang), Axios"],
+  ["Databases & ORMs", "PostgreSQL, Prisma ORM, MongoDB, Mongoose ODM, Firebase (MERN & PERN stacks)"],
   ["Performance", "SSR/SSG, code splitting, lazy loading, memoization, image optimization, CDN/CloudFront caching, Core Web Vitals tuning, bundle analysis (Webpack Bundle Analyzer)"],
   ["Architecture", "Micro Frontends, Monorepo setups, Design Systems, Reusable UI Architecture"],
   ["Testing & Code Quality", "Jest, Cypress, ESLint, Prettier, Husky pre-commit hooks"],
+  ["DevOps & Deployment", "Docker, microservices, Railway, Vercel, environment configuration"],
   ["CI/CD & Tools", "GitHub Actions, Git (GitFlow, trunk-based), Webpack, Babel, Postman, Chrome DevTools"],
   ["AI & Productivity", "Claude Code, GitHub Copilot, AI-assisted code generation and review, prompt engineering for dev workflows"],
   ["Project Management & Design", "Agile/Scrum, Jira, Trello, Asana, Confluence, Figma, Adobe XD"],
@@ -263,7 +265,7 @@ function CVDocument() {
         {/* ── Header ── */}
         <View style={styles.header}>
           <Text style={styles.name}>EHTISHAM NAWAZ KIANI</Text>
-          <Text style={styles.title}>Senior Frontend Engineer | React.js | Next.js | TypeScript</Text>
+          <Text style={styles.title}>Frontend-focused Full-Stack Engineer | React.js | Next.js | Node.js | TypeScript</Text>
           <View style={styles.contactRow}>
             <Text style={styles.contactItem}>Islamabad, Pakistan | +92 303 5957991 |</Text>
             <Link src="mailto:ahtishamkayani01@gmail.com" style={styles.contactLink}>ahtishamkayani01@gmail.com</Link>
@@ -283,13 +285,25 @@ function CVDocument() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Professional Summary</Text>
           <Text style={styles.summaryText}>
-            Senior Frontend Engineer with 5+ years building responsive, scalable, high-performance web applications with React.js, Next.js and TypeScript. Led frontend teams, architected reusable component libraries and design systems, and integrated RESTful and WebSocket APIs for real-time products. Experienced in performance optimization (SSR/SSG, code splitting, Core Web Vitals), micro-frontend architecture and CI/CD automation. Use AI developer tools (Claude Code, GitHub Copilot) to speed up development, testing and code review. Strong collaborator with design, backend and product teams, focused on reliable, user-centered software.
+            Frontend-focused Full-Stack Engineer with 5+ years building responsive, scalable, high-performance web applications with React.js, Next.js and TypeScript, backed by Node.js/Express APIs on PostgreSQL (Prisma) and MongoDB (Mongoose) across MERN and PERN stacks. Led frontend teams, architected reusable component libraries and design systems, and integrated RESTful and WebSocket APIs for real-time products. Experienced in performance optimization (SSR/SSG, code splitting, Core Web Vitals), micro-frontend architecture and CI/CD automation. Use AI developer tools (Claude Code, GitHub Copilot) to speed up development, testing and code review. Strong collaborator with design, backend and product teams, focused on reliable, user-centered software.
           </Text>
         </View>
 
         {/* ── Work Experience ── */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Work Experience</Text>
+
+          <View style={styles.experienceItem}>
+            <View style={styles.jobHeader}>
+              <Text style={styles.jobTitle}>Full-Stack Developer (Part-Time) — Duseca</Text>
+              <Text style={styles.jobDate}>Nov 2026 – Present</Text>
+            </View>
+            <Text style={styles.company}>Remote</Text>
+            <BulletItem text="Building full-stack features with the MERN stack (MongoDB, Express.js, React.js, Node.js) and PostgreSQL, including database design and queries with Prisma." />
+            <BulletItem text="Developing microservices and containerizing them with Docker for consistent local development and deployment." />
+            <BulletItem text="Deploying and managing applications on Railway and Vercel, with environment configuration and CI/CD through GitHub Actions." />
+            <BulletItem text="Building real-time chat features with WebSockets." />
+          </View>
 
           <View style={styles.experienceItem}>
             <View style={styles.jobHeader}>

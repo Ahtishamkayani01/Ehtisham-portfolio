@@ -45,7 +45,7 @@ function Scribble({ delay }: { delay: number }) {
       aria-hidden
       viewBox="0 0 300 40"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute left-[-4%] -bottom-[0.05em] h-[0.32em] w-[108%] overflow-visible text-signal"
+      className="pointer-events-none absolute left-[-4%] -bottom-[0.05em] h-[0.32em] w-[108%] overflow-visible text-pop"
     >
       <motion.path
         d="M4 26 C 60 12, 140 8, 210 14 S 300 26, 286 30 C 250 36, 120 38, 40 30"
@@ -70,7 +70,7 @@ function PressMeNote() {
       transition={{ delay: 1.6, duration: 0.5 }}
       className="pointer-events-none absolute left-5 top-0 sm:left-6 sm:top-4 lg:-left-6 lg:top-10 flex items-start gap-1 text-ink-2"
     >
-      <span className="font-serif italic text-xl sm:text-2xl leading-none -rotate-6 origin-left">
+      <span className="font-display font-semibold italic text-xl sm:text-2xl leading-none -rotate-6 origin-left">
         go on,
         <br />
         <span className="sm:hidden">tap a key</span>
@@ -111,7 +111,7 @@ export function Hero() {
       {/* warm pool of light behind the pad, like a desk lamp */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[-10%] top-[8%] h-[80vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,250,240,0.9),transparent)]"
+        className="pointer-events-none absolute right-[-10%] top-[8%] h-[80vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(35,64,255,0.10),transparent)]"
       />
 
       <div className="relative mx-auto w-full max-w-[90rem] grid flex-1 lg:grid-cols-12 gap-y-4 lg:gap-x-8 items-center">
@@ -126,10 +126,10 @@ export function Hero() {
               <span className="h-2 w-2 rounded-full bg-[#3f9a4f] shadow-[0_0_0_3px_rgba(63,154,79,0.18)]" />
               Available for new work
             </span>
-            <span>Senior frontend engineer · React, Next.js, TypeScript</span>
+            <span>Frontend-focused full-stack engineer · React, Next.js, Node.js</span>
           </motion.div>
 
-          <h1 className="font-serif text-[clamp(3.3rem,9vw,9.5rem)] leading-[0.88] tracking-[-0.025em] text-ink">
+          <h1 className="font-display text-[clamp(3.2rem,8.4vw,8.75rem)] leading-[0.9] tracking-[-0.03em] text-ink">
             <Line delay={0.1}>I build the part</Line>
             <Line delay={0.2}>of the web you</Line>
             <Line delay={0.3}>
@@ -146,7 +146,7 @@ export function Hero() {
             transition={{ duration: 0.7, ease, delay: 0.6 }}
             className="mt-9 text-[1.08rem] leading-relaxed text-ink-2 max-w-[34rem]"
           >
-            I&apos;m Ehtisham. I&apos;ve spent five-plus years on React and Next.js: car-parts storefronts, a gaming platform,
+            I&apos;m Ehtisham. I&apos;ve spent five-plus years on React and Next.js, plus the Node APIs and databases behind them: car-parts storefronts, a gaming platform,
             and now the ordering and payment screens restaurants run on at{" "}
             <a
               href="https://payon.app/"
@@ -199,13 +199,22 @@ export function Hero() {
       >
         <div
           aria-hidden
-          className="h-3 border-t border-ink/25 [background-image:repeating-linear-gradient(90deg,rgba(22,21,19,0.3)_0_1px,transparent_1px_12px),repeating-linear-gradient(90deg,rgba(22,21,19,0.45)_0_1px,transparent_1px_120px)] [background-size:100%_6px,100%_12px] bg-no-repeat"
+          className="h-3 border-t border-ink/25 [background-image:repeating-linear-gradient(90deg,rgba(13,16,32,0.3)_0_1px,transparent_1px_12px),repeating-linear-gradient(90deg,rgba(13,16,32,0.45)_0_1px,transparent_1px_120px)] [background-size:100%_6px,100%_12px] bg-no-repeat"
         />
         <div className="mt-4 flex flex-col md:flex-row md:items-baseline gap-x-8 gap-y-2">
           <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-stone">Shipped for</span>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 font-serif text-xl md:text-2xl text-ink-2">
+          {/* Phones: a ruled two-column list, so no separator ends up dangling at a line break */}
+          <ul className="grid grid-cols-2 gap-x-5 font-display font-semibold text-lg leading-tight text-ink-2 md:hidden">
+            {shippedFor.map((name) => (
+              <li key={name} className="flex items-center gap-2 border-t border-ink/10 py-2.5">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-signal" />
+                {name}
+              </li>
+            ))}
+          </ul>
+          <ul className="hidden md:flex flex-wrap gap-x-4 gap-y-1 font-display font-semibold text-2xl text-ink-2">
             {shippedFor.map((name, i) => (
-              <li key={name} className="flex items-baseline gap-5">
+              <li key={name} className="flex items-baseline gap-4">
                 {name}
                 {i < shippedFor.length - 1 ? <span className="text-signal text-base">/</span> : null}
               </li>

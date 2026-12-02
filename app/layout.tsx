@@ -1,33 +1,35 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Archivo, Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const geist = Geist({
+// Display: Archivo pulled narrow, like the legends on a keycap.
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-geist',
-})
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-})
-
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
+  axes: ['wdth'],
   style: ['normal', 'italic'],
-  variable: '--font-instrument',
+  variable: '--font-archivo',
+})
+
+const hanken = Hanken_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-hanken',
+})
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-mono',
 })
 
 export const metadata: Metadata = {
-  title: 'Ehtisham Nawaz Kiani | Senior Frontend Engineer',
-  description: 'Senior Frontend Engineer with 5+ years building responsive, scalable, high-performance web applications with React.js, Next.js and TypeScript.',
-  keywords: ['Senior Frontend Engineer', 'Frontend Developer', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Web Developer'],
+  title: 'Ehtisham Nawaz Kiani | Frontend-focused Full-Stack Engineer',
+  description: 'Frontend-focused full-stack engineer with 5+ years building fast, scalable web apps with React, Next.js and TypeScript, backed by Node.js, Express, PostgreSQL/Prisma and MongoDB/Mongoose.',
+  keywords: ['Full-Stack Engineer', 'Senior Frontend Engineer', 'Frontend Developer', 'MERN', 'PERN', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'Prisma', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Web Developer'],
   authors: [{ name: 'Ehtisham Nawaz Kiani' }],
   openGraph: {
-    title: 'Ehtisham Nawaz Kiani | Senior Frontend Engineer',
-    description: 'Senior Frontend Engineer with 5+ years building responsive, scalable web applications with React.js, Next.js and TypeScript.',
+    title: 'Ehtisham Nawaz Kiani | Frontend-focused Full-Stack Engineer',
+    description: 'Frontend-focused full-stack engineer: React, Next.js and TypeScript on the front, Node.js, Express, PostgreSQL and MongoDB behind it.',
     type: 'website',
   },
   icons: {
@@ -49,9 +51,9 @@ export const metadata: Metadata = {
   },
 }
 
-// Browser UI (mobile address bar) picks up the paper colour.
+// Browser UI (mobile address bar) picks up the page colour.
 export const viewport: Viewport = {
-  themeColor: '#efeae0',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({
@@ -60,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable} bg-background`}>
+    <html lang="en" className={`${archivo.variable} ${hanken.variable} ${plexMono.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

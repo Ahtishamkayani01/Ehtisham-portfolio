@@ -42,9 +42,9 @@ const COLS = 4
 const ROWS = 3
 
 const TONES = {
-  alpha: { cap: "#ece6da", ink: "#2a2824" },
-  mod: { cap: "#b9b2a3", ink: "#2a2824" },
-  signal: { cap: "#e2471c", ink: "#fff3ea" },
+  alpha: { cap: "#f4f5f9", ink: "#141a33" },
+  mod: { cap: "#ffd60a", ink: "#141a33" },
+  signal: { cap: "#2340ff", ink: "#ffffff" },
 } as const
 
 function legendTexture(def: KeyDef, mono: string, sans: string) {
@@ -184,7 +184,7 @@ function Oled({ message }: { message: MutableRefObject<{ text: string; at: numbe
   }, [])
   const last = useRef("")
   const mono = useMemo(
-    () => getComputedStyle(document.documentElement).getPropertyValue("--font-geist-mono").trim() || "monospace",
+    () => getComputedStyle(document.documentElement).getPropertyValue("--font-plex-mono").trim() || "monospace",
     [],
   )
   useEffect(() => () => texture.dispose(), [texture])
@@ -197,7 +197,7 @@ function Oled({ message }: { message: MutableRefObject<{ text: string; at: numbe
     const key = shown + blink
     if (key === last.current) return
     last.current = key
-    ctx.fillStyle = "#0c0d0c"
+    ctx.fillStyle = "#070a18"
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     // faint scanlines
     ctx.fillStyle = "rgba(255,255,255,0.025)"
@@ -210,8 +210,8 @@ function Oled({ message }: { message: MutableRefObject<{ text: string; at: numbe
     const size = Math.min(68, Math.floor((100 * (canvas.width - pad * 2)) / fullW))
     ctx.font = `600 ${size}px ${mono}`
     ctx.textBaseline = "middle"
-    ctx.fillStyle = "#ff8a5c"
-    ctx.shadowColor = "rgba(255,110,60,0.65)"
+    ctx.fillStyle = "#ffd60a"
+    ctx.shadowColor = "rgba(255,214,10,0.55)"
     ctx.shadowBlur = 16
     const mid = canvas.height / 2 + 3
     ctx.fillText("> " + shown, pad, mid)
@@ -256,8 +256,8 @@ function Pad({
   useEffect(() => {
     let alive = true
     const css = getComputedStyle(document.documentElement)
-    const mono = css.getPropertyValue("--font-geist-mono").trim() || "monospace"
-    const sans = css.getPropertyValue("--font-geist").trim() || "sans-serif"
+    const mono = css.getPropertyValue("--font-plex-mono").trim() || "monospace"
+    const sans = css.getPropertyValue("--font-hanken").trim() || "sans-serif"
     document.fonts.ready.then(() => {
       if (!alive) return
       setTextures(new Map(KEYS.map((k) => [k.id, legendTexture(k, mono, sans)])))
@@ -347,22 +347,22 @@ function Pad({
         castShadow
         receiveShadow
       >
-        <meshStandardMaterial color="#1c1b19" roughness={0.45} metalness={0.15} />
+        <meshStandardMaterial color="#171c33" roughness={0.45} metalness={0.15} />
       </RoundedBox>
       {/* recessed plate */}
       <mesh position={[0, 0.051, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[COLS * U + 0.04, ROWS * U + 0.04]} />
-        <meshStandardMaterial color="#0f0f0e" roughness={0.9} />
+        <meshStandardMaterial color="#0b0e1c" roughness={0.9} />
       </mesh>
       {/* raised display housing at the back, angled toward you so it clears the keys */}
       <group position={[0, 0, stripZ]}>
         <RoundedBox args={[plateW - 0.06, 0.92, STRIP - 0.06]} radius={0.1} smoothness={4} position={[0, 0.34, 0]} castShadow receiveShadow>
-          <meshStandardMaterial color="#1c1b19" roughness={0.45} metalness={0.15} />
+          <meshStandardMaterial color="#171c33" roughness={0.45} metalness={0.15} />
         </RoundedBox>
         <group position={[-0.42, 0.95, 0.04]} rotation={[-Math.PI / 2 + 0.68, 0, 0]}>
           {/* bezel with real thickness, so it reads as a little display on a stand */}
           <RoundedBox args={[2.98, 0.6, 0.08]} radius={0.03} smoothness={3} position={[0, 0, -0.041]} castShadow>
-            <meshStandardMaterial color="#080808" roughness={0.3} />
+            <meshStandardMaterial color="#05070f" roughness={0.3} />
           </RoundedBox>
           <mesh position={[0, 0, 0.001]}>
             <planeGeometry args={[2.86, 0.46]} />
@@ -373,15 +373,15 @@ function Pad({
         <group position={[1.62, 0.8, 0]}>
           <mesh position={[0, 0.02, 0]}>
             <cylinderGeometry args={[0.27, 0.27, 0.04, 40]} />
-            <meshStandardMaterial color="#0a0a0a" roughness={0.6} />
+            <meshStandardMaterial color="#070912" roughness={0.6} />
           </mesh>
           <mesh ref={knob} position={[0, 0.16, 0]} castShadow>
             <cylinderGeometry args={[0.22, 0.24, 0.26, 24]} />
-            <meshStandardMaterial color="#b3ab9c" roughness={0.28} metalness={0.85} flatShading />
+            <meshStandardMaterial color="#aeb5c8" roughness={0.28} metalness={0.85} flatShading />
             {/* orange indicator notch, so you can see it turn */}
             <mesh position={[0, 0.136, 0.13]}>
               <boxGeometry args={[0.035, 0.012, 0.11]} />
-              <meshBasicMaterial color="#e2471c" />
+              <meshBasicMaterial color="#ffd60a" />
             </mesh>
           </mesh>
         </group>
@@ -442,12 +442,12 @@ export default function Macropad({ reduceMotion }: { reduceMotion: boolean }) {
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ camera }) => camera.lookAt(0, -0.2, 0)}
       >
-        <ambientLight intensity={0.55} color="#fff4e6" />
-        <hemisphereLight args={["#fff8ee", "#6b5f4c", 0.5]} />
+        <ambientLight intensity={0.55} color="#f4f6ff" />
+        <hemisphereLight args={["#ffffff", "#4a5170", 0.5]} />
         <directionalLight
           position={[-3.5, 7, 3]}
           intensity={2.1}
-          color="#fff1df"
+          color="#ffffff"
           castShadow
           shadow-mapSize={[1024, 1024]}
           shadow-camera-left={-4}
@@ -457,7 +457,7 @@ export default function Macropad({ reduceMotion }: { reduceMotion: boolean }) {
           shadow-bias={-0.0004}
           shadow-normalBias={0.02}
         />
-        <directionalLight position={[4, 2, -3]} intensity={0.5} color="#ffd9bf" />
+        <directionalLight position={[4, 2, -3]} intensity={0.5} color="#c9d2ff" />
         <Pad pointer={pointer} animate={!reduceMotion} onActivate={activate} />
         {/* soft floor shadow catcher */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.5, 0]} receiveShadow>

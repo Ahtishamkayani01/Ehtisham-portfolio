@@ -1,7 +1,30 @@
 import { ArrowUpRight, Lock } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 
-const experiences = [
+type Job = {
+  title: string
+  company: string
+  companyUrl?: string
+  location: string
+  period: string
+  current: boolean
+  description: string[]
+}
+
+const experiences: Job[] = [
+  {
+    title: "Full-Stack Developer (Part-Time)",
+    company: "Duseca",
+    location: "Remote",
+    period: "Nov 2026 — Present",
+    current: true,
+    description: [
+      "Building full-stack features with the MERN stack (MongoDB, Express.js, React.js, Node.js) and PostgreSQL, including database design and queries with Prisma",
+      "Developing microservices and containerizing them with Docker for consistent local development and deployment",
+      "Deploying and managing applications on Railway and Vercel, with environment configuration and CI/CD through GitHub Actions",
+      "Building real-time chat features with WebSockets, including the real-time chat app and AI chat app shown above",
+    ],
+  },
   {
     title: "Senior Frontend Engineer",
     company: "PayOn",
@@ -67,7 +90,7 @@ export function Experience() {
     <section id="experience" className="px-5 md:px-10 py-12 md:py-20">
       <div className="mx-auto max-w-[90rem]">
         <div className="grid md:grid-cols-12 gap-6 mb-8 md:mb-12">
-          <h2 className="md:col-span-6 font-serif text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] tracking-[-0.02em] text-ink">
+          <h2 className="md:col-span-6 font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] tracking-[-0.02em] text-ink">
             Where I&apos;ve <em className="text-signal">worked</em>
           </h2>
         </div>
@@ -86,16 +109,20 @@ export function Experience() {
                   ) : null}
                 </div>
                 <div className="lg:col-span-4">
-                  <h3 className="font-serif text-3xl md:text-4xl leading-[1.02] text-ink">{exp.title}</h3>
-                  <a
-                    href={exp.companyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group mt-2 inline-flex items-center gap-1 text-ink-2"
-                  >
-                    <span className="link-draw">{exp.company}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-signal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
+                  <h3 className="font-display text-3xl md:text-4xl leading-[1.02] text-ink">{exp.title}</h3>
+                  {exp.companyUrl ? (
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-2 inline-flex items-center gap-1 text-ink-2"
+                    >
+                      <span className="link-draw">{exp.company}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-signal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  ) : (
+                    <p className="mt-2 text-ink-2">{exp.company}</p>
+                  )}
                 </div>
                 <ul className="lg:col-span-5 space-y-2.5 text-[0.95rem] leading-relaxed text-ink-2">
                   {exp.description.map((item) => (
@@ -114,7 +141,7 @@ export function Experience() {
           <h3 className="lg:col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-stone pt-1">
             Client sites I built at Alpha Squad
           </h3>
-          <ul className="lg:col-span-9 flex flex-wrap gap-x-8 gap-y-3 font-serif text-2xl md:text-3xl text-ink">
+          <ul className="lg:col-span-9 flex flex-wrap gap-x-8 gap-y-3 font-display text-2xl md:text-3xl text-ink">
             {projects.map((project) => (
               <li key={project.name}>
                 {project.url ? (

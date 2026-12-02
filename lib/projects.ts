@@ -19,6 +19,8 @@ export type CaseStudy = {
   /** A related public page when the project itself is private (e.g. the marketing site) */
   publicSite?: { label: string; url: string }
   nda?: boolean
+  /** Full-stack projects: what runs where, shown as Client → Server → Data */
+  layers?: { client: string[]; server: string[]; data: string[] }
 }
 
 export const featured: CaseStudy[] = [
@@ -57,6 +59,21 @@ export const featured: CaseStudy[] = [
     frameLabel: "PayOn · Restaurant Portal",
     privateNote: "The portal and guest app run behind a login, so there's no public link.",
     publicSite: { label: "payon.app (marketing site)", url: "https://payon.app/" },
+  },
+  {
+    title: "Repair Management System",
+    tagline: "Simplify. Organize. Resolve.",
+    client: "Confidential",
+    meta: { label: "Timeframe", value: "Nov 2022 (3 Weeks)" },
+    overview: [
+      "Delivered the internal and customer-facing apps in three weeks.",
+      "Built an embeddable tracking widget with auto-generated ticket IDs.",
+      "Added hashtag grouping, color-coded tags and tag-based reordering of 1000+ tickets.",
+      "Built custom analytics charts and auto-filled solutions from a list of diagnoses.",
+    ],
+    stack: ["React", "Next.js", "TailwindCSS"],
+    image: "/images/projects/rms.jpg",
+    nda: true,
   },
   {
     title: "EZ Oil Drain Valve",
@@ -104,38 +121,9 @@ export const featured: CaseStudy[] = [
     image: "/images/projects/monkeytilt.jpg",
     url: "https://monkeytilt.com/",
   },
-  {
-    title: "Plump",
-    tagline: "Modern web platform with a clean, responsive UI",
-    client: "Plump",
-    meta: { label: "Category", value: "Web Platform" },
-    overview: [
-      "Built a reusable component library for design consistency.",
-      "Integrated RESTful APIs and WebSockets, with state managed in Redux.",
-      "Kept the layouts cross-browser compatible and mobile-first throughout.",
-    ],
-    stack: ["React", "Next.js", "Redux", "TailwindCSS", "WebSocket"],
-    image: "/images/projects/plump.jpg",
-    privateNote: "This build isn't publicly available, so there's no link.",
-  },
 ]
 
 export const more: CaseStudy[] = [
-  {
-    title: "Repair Management System",
-    tagline: "Simplify. Organize. Resolve.",
-    client: "Confidential",
-    meta: { label: "Timeframe", value: "Nov 2022 (3 Weeks)" },
-    overview: [
-      "Delivered the internal and customer-facing apps in three weeks.",
-      "Built an embeddable tracking widget with auto-generated ticket IDs.",
-      "Added hashtag grouping, color-coded tags and tag-based reordering of 1000+ tickets.",
-      "Built custom analytics charts and auto-filled solutions from a list of diagnoses.",
-    ],
-    stack: ["React", "Next.js", "TailwindCSS"],
-    image: "/images/projects/rms.jpg",
-    nda: true,
-  },
   {
     title: "Foose Performance",
     tagline: "Parts and accessories made for real trucks",
@@ -164,6 +152,20 @@ export const more: CaseStudy[] = [
     image: "/images/projects/jess.jpg",
     url: "https://jessperformance.com/",
   },
+  {
+    title: "Plump",
+    tagline: "Modern web platform with a clean, responsive UI",
+    client: "Plump",
+    meta: { label: "Category", value: "Web Platform" },
+    overview: [
+      "Built a reusable component library for design consistency.",
+      "Integrated RESTful APIs and WebSockets, with state managed in Redux.",
+      "Kept the layouts cross-browser compatible and mobile-first throughout.",
+    ],
+    stack: ["React", "Next.js", "Redux", "TailwindCSS", "WebSocket"],
+    image: "/images/projects/plump.jpg",
+    privateNote: "This build isn't publicly available, so there's no link.",
+  },
 ]
 
 export const personal: CaseStudy[] = [
@@ -171,7 +173,7 @@ export const personal: CaseStudy[] = [
     title: "Real-Time Chat App",
     tagline: "A full-stack MERN chat app with one-to-one, group and global rooms over WebSockets",
     client: "Personal Project",
-    meta: { label: "Type", value: "Open Source" },
+    meta: { label: "Built at", value: "Duseca" },
     overview: [
       "Messages arrive instantly over Socket.IO WebSockets, with no refresh needed.",
       "Private one-to-one chats, group chats, and a global room for everyone.",
@@ -183,12 +185,13 @@ export const personal: CaseStudy[] = [
     image: "/images/projects/chat-app.jpg",
     url: "https://chat-app-fe-beta-henna.vercel.app/",
     github: "https://github.com/Ahtishamkayani01/chat-app",
+    layers: { client: ["Next.js", "TypeScript", "Redux Toolkit", "TailwindCSS"], server: ["Node.js", "Express.js", "Socket.IO", "JWT + bcrypt", "Multer"], data: ["MongoDB", "Cloudinary"] },
   },
   {
     title: "AI Chat App",
     tagline: "A full-stack AI chat app with streaming replies and saved conversations",
     client: "Personal Project",
-    meta: { label: "Type", value: "Open Source" },
+    meta: { label: "Built at", value: "Duseca" },
     overview: [
       "Replies stream in word by word over NDJSON, render as Markdown, and can be stopped partway through.",
       "Conversation history saves to MongoDB and shows in a sidebar where you can rename or delete chats; every reply has thumbs up/down feedback, Copy and Regenerate.",
@@ -200,6 +203,7 @@ export const personal: CaseStudy[] = [
     image: "/images/projects/ai-chat.jpg",
     url: "https://ai-chat-web-app-31ys.vercel.app/login",
     github: "https://github.com/Ahtishamkayani01/ai-chat-web-app",
+    layers: { client: ["Next.js", "TypeScript", "TailwindCSS"], server: ["Node.js", "Express.js", "NDJSON streaming", "JWT cookie"], data: ["MongoDB", "Gemini · Groq · OpenRouter"] },
   },
   {
     title: "MERN Auth & Admin Dashboard",
@@ -215,5 +219,6 @@ export const personal: CaseStudy[] = [
     image: "/images/projects/mern.jpg",
     url: "https://mern-project-beta-six.vercel.app",
     github: "https://github.com/Ahtishamkayani01/MERN-Project",
+    layers: { client: ["React", "TailwindCSS"], server: ["Node.js", "Express.js", "JWT + bcrypt", "Role-based access"], data: ["MongoDB"] },
   },
 ]

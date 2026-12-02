@@ -42,10 +42,17 @@ export function LocalTime({ className = "", suffix = " in Islamabad" }: { classN
 function useActiveSection() {
   const [active, setActive] = useState<string | null>(null)
   useEffect(() => {
-    const els = navItems.map((n) => document.querySelector(n.href)).filter(Boolean) as Element[]
+    // Sections with no tab of their own light up the tab they belong to.
+    const alias: Record<string, string> = { "#side": "#work" }
+    const ids = [...navItems.map((n) => n.href), ...Object.keys(alias)]
+    const els = ids.map((h) => document.querySelector(h)).filter(Boolean) as Element[]
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`)
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          const h = `#${e.target.id}`
+          setActive(alias[h] ?? h)
+        }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     )
@@ -92,14 +99,16 @@ export function Navigation() {
         <nav
           className={`relative mx-auto flex max-w-[90rem] items-center justify-between gap-4 rounded-2xl pl-2 pr-2 md:pl-3 py-2 transition-[background-color,box-shadow,border-color] duration-300 border ${
             scrolled || open
-              ? "bg-paper/80 backdrop-blur-xl border-ink/10 shadow-[0_10px_30px_-18px_rgba(22,21,19,0.45)]"
+              ? "bg-paper/95 backdrop-blur-xl border-ink/10 shadow-[0_10px_30px_-18px_rgba(13,16,32,0.45)]"
               : "bg-transparent border-transparent"
           }`}
         >
           <a href="#top" className="group flex items-center gap-3" aria-label="Ehtisham Nawaz Kiani, back to top">
-            <span className="inline-flex keycap keycap-ink keycap-sm font-serif text-lg leading-none !px-2.5 !pb-2 !pt-1.5">EK</span>
+            <span className="inline-flex keycap keycap-signal keycap-sm font-display text-lg leading-none !gap-0.5 !px-2.5 !pb-2 !pt-1.5">
+              EK<span aria-hidden className="mt-auto mb-[0.2em] h-[0.3em] w-[0.3em] rounded-full bg-pop" />
+            </span>
             <span className="flex flex-col leading-tight">
-              <span className="font-serif text-xl text-ink">Ehtisham Kiani</span>
+              <span className="font-display text-xl text-ink">Ehtisham Kiani</span>
               <LocalTime className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone" />
             </span>
           </a>
@@ -122,7 +131,7 @@ export function Navigation() {
                       isActive ? "text-paper" : "text-ink-2 hover:text-ink"
                     }`}
                   >
-                    <span className={`font-mono text-[9px] ${isActive ? "text-signal" : "text-stone"}`}>0{i + 1}</span>
+                    <span className={`font-mono text-[9px] ${isActive ? "text-pop" : "text-stone"}`}>0{i + 1}</span>
                     {item.name}
                   </a>
                 </li>
@@ -180,7 +189,7 @@ export function Navigation() {
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 py-4 font-serif text-5xl text-ink"
+                    className="flex items-baseline gap-4 py-4 font-display text-5xl text-ink"
                   >
                     <span className="font-mono text-xs text-signal">0{i + 1}</span>
                     {item.name}

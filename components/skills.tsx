@@ -16,7 +16,11 @@ const groups = [
   },
   {
     title: "Backend & APIs",
-    items: ["Node.js & Express.js", "Go (Golang)", "MongoDB", "RESTful API design", "WebSockets", "Axios", "GraphQL (Saleor)", "Firebase"],
+    items: ["Node.js", "Express.js", "RESTful API design", "WebSockets & Socket.IO", "GraphQL (Saleor)", "Go (Golang)", "Axios"],
+  },
+  {
+    title: "Databases & ORMs",
+    items: ["PostgreSQL", "Prisma ORM", "MongoDB", "Mongoose ODM", "Firebase", "MERN & PERN stacks"],
   },
   {
     title: "Architecture",
@@ -27,16 +31,12 @@ const groups = [
     items: ["Jest", "Cypress", "ESLint", "Prettier", "Husky pre-commit hooks"],
   },
   {
-    title: "CI/CD & tools",
-    items: ["GitHub Actions", "Git (GitFlow, trunk-based)", "Webpack & Babel", "Postman", "Chrome DevTools"],
+    title: "DevOps & tools",
+    items: ["Docker", "Microservices", "Railway & Vercel", "GitHub Actions", "Git (GitFlow, trunk-based)", "Webpack & Babel", "Postman", "Chrome DevTools"],
   },
   {
-    title: "AI & productivity",
-    items: ["Claude Code", "GitHub Copilot", "AI-assisted code generation & review", "Prompt engineering for dev workflows"],
-  },
-  {
-    title: "Team & design",
-    items: ["Agile / Scrum", "Jira, Trello, Asana", "Confluence", "Figma", "Adobe XD"],
+    title: "AI, team & design",
+    items: ["Claude Code", "GitHub Copilot", "AI-assisted code review", "Agile / Scrum", "Jira, Trello, Asana", "Confluence", "Figma, Adobe XD"],
   },
 ]
 
@@ -45,7 +45,7 @@ export function Skills() {
     <section id="skills" className="px-5 md:px-10 py-12 md:py-20 bg-paper-2">
       <div className="mx-auto max-w-[90rem] grid lg:grid-cols-12 gap-8 lg:gap-12">
         <Reveal className="lg:col-span-4">
-          <h2 className="font-serif text-[clamp(3rem,6vw,5.5rem)] leading-[0.9] tracking-[-0.02em] text-ink">
+          <h2 className="font-display text-[clamp(3rem,6vw,5.5rem)] leading-[0.9] tracking-[-0.02em] text-ink">
             The <em className="text-signal">toolbox</em>
           </h2>
           <p className="mt-6 max-w-sm text-ink-2 leading-relaxed">
